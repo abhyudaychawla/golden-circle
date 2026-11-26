@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<style>
+/* ---------- theme ---------- */
+.bjg {
+  color-scheme: dark;
+  --bg: #0e0d0b; --surface: #171613; --surface-2: #1f1d19; --surface-3: #282620;
+  --border: #2c2a24; --grid: #24221d;
+  --text: #f3efe6; --text-2: #c3bdaf; --muted: #8f897b;
+  --gold: #d9ad4a; --gold-2: #f0cf7e; --gold-soft: rgba(217,173,74,.12); --gold-line: rgba(217,173,74,.35);
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70;
+  --pos: #3987e5; --neg: #e66767;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+  --good-soft: rgba(12,163,12,.14); --bad-soft: rgba(208,59,59,.14);
+  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"] .bjg {
+  color-scheme: light;
+  --bg: #f6f4ee; --surface: #ffffff; --surface-2: #faf8f3; --surface-3: #f0ece2;
+  --border: #e6e1d6; --grid: #eeeae1;
+  --text: #16140f; --text-2: #4f4b42; --muted: #7a7568;
+  --gold: #a87a12; --gold-2: #c8961f; --gold-soft: rgba(168,122,18,.09); --gold-line: rgba(168,122,18,.35);
+  --series-1: #2a78d6; --series-2: #eb6834; --series-3: #1baf7a;
+  --pos: #2a78d6; --neg: #e34948;
+  --good-soft: rgba(12,163,12,.10); --bad-soft: rgba(208,59,59,.09);
+  --shadow: 0 1px 2px rgba(30,25,10,.05), 0 6px 24px rgba(30,25,10,.06);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.bjg { background: var(--bg); color: var(--text); min-height: 100vh;
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px 48px; }
+.tnum { font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; }
+
+/* ---------- header ---------- */
+.top { border-bottom: 1px solid var(--border);
+  background: radial-gradient(900px 260px at 12% -40%, var(--gold-soft), transparent 70%), var(--bg); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 14px; flex-wrap: wrap; }
+.top .wrap.tabs-wrap { padding-top: 0; padding-bottom: 0; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.mono { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; letter-spacing: .02em; font-size: 15px;
+  color: #1a1408; background: linear-gradient(145deg, var(--gold-2), var(--gold)); box-shadow: 0 6px 20px var(--gold-soft); }
+.brand h1 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+.brand .tag { color: var(--muted); font-size: 12.5px; }
+.tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.updated { color: var(--muted); font-size: 12px; margin-right: 4px; }
+
+/* ---------- controls ---------- */
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 5px 11px; border-radius: 7px; cursor: pointer; color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface-3); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; display: grid; place-items: center; color: var(--text-2); }
+.icon-btn:hover { color: var(--text); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; }
+.tabs button { border: 0; background: none; padding: 12px 14px 11px; cursor: pointer; color: var(--muted); font-weight: 500; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
+.tabs .count { font-size: 11px; background: var(--gold-soft); color: var(--gold); border-radius: 99px; padding: 1px 7px; margin-left: 6px; }
+.filters { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.filters .wrap { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 99px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.chip:hover { border-color: var(--gold-line); color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold-line); color: var(--text); }
+.spacer { flex: 1; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- layout ---------- */
+.panel { display: none; padding-top: 22px; animation: fade .25s ease; }
+.panel.on { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+.card h2 { font-size: 14px; margin: 0; font-weight: 600; }
+.card-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.sub { color: var(--muted); font-size: 12.5px; }
+.row { display: grid; gap: 16px; margin-bottom: 16px; }
+.r-hero { grid-template-columns: 1.1fr 2fr; }
+.r-2 { grid-template-columns: 1.5fr 1fr; }
+@media (max-width: 960px) { .r-hero, .r-2 { grid-template-columns: 1fr; } }
+
+/* ---------- hero / kpis ---------- */
+.hero { border-color: var(--gold-line);
+  background: radial-gradient(500px 200px at 100% 0%, var(--gold-soft), transparent 70%), var(--surface); }
+.hero .label { color: var(--text-2); font-size: 12.5px; }
+.hero .big { font-size: 44px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin: 6px 0 4px; }
+.hero .meta { color: var(--muted); font-size: 12.5px; }
+.form { display: flex; gap: 5px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
+.form::before { content: attr(data-label); color: var(--muted); font-size: 11.5px; margin-right: 4px; }
+.form span { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.form .W { background: var(--good-soft); color: var(--good); }
+.form .L { background: var(--bad-soft); color: var(--critical); }
+.form .P { background: var(--surface-3); color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 600px) { .kpis { grid-template-columns: repeat(2, 1fr); } .hero .big { font-size: 36px; } }
+.kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.kpi .l { color: var(--text-2); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.kpi .v { font-size: 22px; font-weight: 650; margin-top: 4px; }
+.kpi .s { color: var(--muted); font-size: 12px; margin-top: 1px; }
+.info { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--muted); color: var(--muted); font-size: 9px; cursor: help; }
+.up { color: var(--good); } .down { color: var(--critical); }
+
+/* ---------- charts ---------- */
+.chart { position: relative; }
+svg text { fill: var(--muted); font-size: 11px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-3); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px;
+  font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.3); display: none; white-space: nowrap; z-index: 3; }
+.tip .t { color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* ---------- tables ---------- */
+.scroll { overflow-x: auto; margin: 0 -4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--muted); font-weight: 500; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; user-select: none; }
+th.sortable { cursor: pointer; }
+th.sortable:hover { color: var(--text); }
+th .arr { margin-left: 3px; color: var(--gold); }
+td { padding: 9px 8px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+tbody tr { transition: background .12s; }
+tbody tr:hover { background: var(--surface-2); }
+.r { text-align: right; }
+.ev { font-weight: 500; }
+.lg { color: var(--muted); font-size: 11.5px; }
+.empty { color: var(--muted); padding: 26px 8px; text-align: center; font-size: 13px; }
+.empty code, footer code { background: var(--surface-3); padding: 2px 6px; border-radius: 5px; font-size: 12px; color: var(--text-2); }
+.more { display: block; margin: 14px auto 0; border: 1px solid var(--border); background: var(--surface-2); border-radius: 9px; padding: 7px 14px; cursor: pointer; color: var(--text-2); }
+.more:hover { color: var(--text); border-color: var(--gold-line); }
+.search { border: 1px solid var(--border); background: var(--surface-2); border-radius: 9px; padding: 7px 11px; color: var(--text); min-width: 240px; font: inherit; font-size: 13px; }
+
+/* ---------- badges ---------- */
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border); white-space: nowrap; color: var(--text-2); }
+.pill.W { background: var(--good-soft); border-color: transparent; color: var(--text); }
+.pill.W::before { content: "✓"; color: var(--good); font-weight: 700; }
+.pill.L { background: var(--bad-soft); border-color: transparent; color: var(--text); }
+.pill.L::before { content: "✕"; color: var(--critical); font-weight: 700; }
+.pill.P, .pill.V { background: var(--surface-3); border-color: transparent; }
+.pill.open { border-color: var(--gold-line); color: var(--gold); }
+.pill.open::before { content: "●"; font-size: 8px; }
+.pill.agrees::before { content: "✓"; color: var(--good); font-weight: 700; }
+.pill.neutral::before { content: "–"; color: var(--warning); font-weight: 700; }
+.pill.disagrees::before { content: "✕"; color: var(--critical); font-weight: 700; }
+.pill.nodata::before { content: "?"; color: var(--muted); }
+.pill.st-trusted { border-color: var(--gold-line); color: var(--gold); }
+.pill.st-provisional { color: var(--text); }
+.pill.st-probation, .pill.st-banned, .pill.st-unregistered { color: var(--muted); }
+.sport b { font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); background: var(--surface-3); padding: 2px 6px; border-radius: 5px; font-weight: 600; }
+
+/* ---------- gold club ---------- */
+.verdicts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 760px) { .verdicts { grid-template-columns: 1fr; } }
+.vcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.vcard .h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.vcard .roi { font-size: 22px; font-weight: 650; }
+.vcard .rec { color: var(--muted); font-size: 12px; }
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.pick { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: transform .15s, border-color .15s; }
+.pick:hover { transform: translateY(-2px); border-color: var(--gold-line); }
+.pick.isopen { border-color: var(--gold-line); background: linear-gradient(180deg, var(--gold-soft), transparent 60%), var(--surface-2); }
+.pick .h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pick .ev { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.pick .sel { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pick .sel .m { color: var(--muted); font-size: 12px; }
+.pick .sel .m b { display: block; color: var(--text); font-size: 15px; }
+.pick .odds { font-size: 22px; font-weight: 700; color: var(--gold); }
+.pick .f .res { display: inline-flex; align-items: center; gap: 8px; }
+.pick .f { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px dashed var(--border); padding-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- value bets ---------- */
+.edge { display: inline-flex; align-items: center; gap: 8px; min-width: 120px; }
+.edge .bar { flex: 1; height: 6px; background: var(--surface-3); border-radius: 99px; overflow: hidden; }
+.edge .bar i { display: block; height: 100%; background: var(--gold); border-radius: 99px; }
+footer { color: var(--muted); font-size: 12px; text-align: center; padding: 26px 0 0; }
+</style>
+</head>
+<body>
+<div class="bjg">
+  <div class="top">
+    <div class="wrap">
+      <div class="brand">
+        <div class="mono" id="mono" aria-hidden="true">BJG</div>
+        <div><h1 id="title"></h1><div class="tag" id="tagline"></div></div>
+      </div>
+      <div class="tools">
+        <span class="updated" id="updated"></span>
+        <div class="seg" id="money" role="group" aria-label="Show amounts in"></div>
+        <button class="icon-btn" id="theme" type="button" title="Light / dark" aria-label="Toggle light or dark theme">◐</button>
+      </div>
+    </div>
+    <div class="wrap tabs-wrap"><div class="tabs" role="tablist" id="tabs"></div></div>
+  </div>
+
+  <div class="filters"><div class="wrap">
+    <div class="chips" id="f-sport" role="group" aria-label="Sport"></div>
+    <div class="seg" id="f-stream" role="group" aria-label="Stream"></div>
+    <span class="spacer"></span>
+    <div class="seg" id="f-period" role="group" aria-label="Period"></div>
+  </div></div>
+
+  <main class="wrap">
+    <section class="panel" id="p-overview" role="tabpanel">
+      <div class="row r-hero">
+        <div class="card hero">
+          <div class="label">Profit / loss</div>
+          <div class="big tnum" id="o-pnl"></div>
+          <div class="meta" id="o-meta"></div>
+          <div class="form" id="o-form" data-label="Last 10"></div>
+        </div>
+        <div class="kpis" id="o-kpis"></div>
+      </div>
+      <div class="row r-2">
+        <div class="card">
+          <div class="card-h"><h2>Cumulative profit</h2><div class="legend" id="o-legend"></div></div>
+          <div class="chart" id="o-line"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>ROI by sport</h2><span class="sub">hover a bar for details</span></div>
+          <div class="chart" id="o-bars"></div>
+        </div>
+      </div>
+      <div class="row r-2">
+        <div class="card"><div class="card-h"><h2>Pending bets</h2><span class="sub" id="o-open-sub"></span></div><div class="scroll" id="o-open"></div></div>
+        <div class="card"><div class="card-h"><h2>Source accuracy</h2><span class="sub">Brier: lower is better · "vs market" above 0 means the source beats the market</span></div><div class="scroll" id="o-src"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-gold" role="tabpanel">
+      <div class="row r-hero">
+        <div class="card hero">
+          <div class="label">Gold Club singles · profit</div>
+          <div class="big tnum" id="g-pnl"></div>
+          <div class="meta" id="g-meta"></div>
+          <div class="form" id="g-form" data-label="Last 10"></div>
+        </div>
+        <div class="kpis" id="g-kpis"></div>
+      </div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-h"><h2>Does following the model's verdict pay?</h2><span class="sub">Gold Club results grouped by what the model thought of each pick</span></div>
+        <div class="verdicts" id="g-verdicts"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Recommended singles</h2><div class="seg" id="g-show" role="group" aria-label="Show picks"></div></div>
+        <div class="picks" id="g-picks"></div>
+        <button class="more" id="g-more" type="button" hidden>Show more</button>
+      </div>
+    </section>
+
+    <section class="panel" id="p-value" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><h2>Value bets from the latest run</h2><span class="sub">The model's probability beats the best price by at least the minimum edge</span></div>
+        <div class="scroll" id="v-table"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-history" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><h2>Bet history</h2><input class="search" id="h-search" type="search" placeholder="Search team, league, market…" aria-label="Search bets"></div>
+        <div class="scroll" id="h-table"></div>
+        <button class="more" id="h-more" type="button" hidden>Show more</button>
+      </div>
+    </section>
+
+    <footer id="foot"></footer>
+  </main>
+</div>
+
+<script>
+const D = {"title": "Brown Jesus Gambles", "tagline": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB \u00b7 NBA", "generated": "2026-11-26 16:04", "public": true, "currency": "USD", "unit": 100.0, "bankroll": null, "reviewAfter": 100, "bets": [{"id": "1", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Zverev vs Fils", "market": "SET1", "selection": "H", "odds": 1.3846, "stake": 260.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.3636, "result": "W", "pnl": 100.0}, {"id": "2", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Shelton", "market": "ML", "selection": "H", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "W", "pnl": 100.0}, {"id": "3", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Medvedev", "market": "SETS", "selection": "H2-0", "odds": 1.8333, "stake": 120.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.6897, "result": "W", "pnl": 100.0}], "candidates": [], "sources": []};
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const SPORTS = ["football", "tennis", "nfl", "cfb", "nba"];
+const SPORT_LABEL = {football: "Football", tennis: "Tennis", nfl: "NFL", cfb: "CFB", nba: "NBA"};
+const STREAMS = {model: "Model", gold_club: "Gold Club", manual: "Manual", gold_paper: "Gold Club (paper)"};
+const STREAM_SLOT = {model: 1, gold_club: 2, manual: 3};
+const MARKET_LABEL = {"1X2": "Match result", ML: "Moneyline", SPREAD: "Spread", TOTAL: "Total", BTTS: "Both teams to score", SET1: "First set", SETS: "Set betting"};
+
+// ---------- state ----------
+const S = {tab: "overview", sport: "all", stream: "all", period: "all", money: D.public ? "units" : "cash",
+  sort: {}, search: "", hLimit: 50, gLimit: 12, gShow: "all"};
+const saved = (() => { try { return JSON.parse(localStorage.getItem("bjg-ui") || "{}"); } catch { return {}; } })();
+if (saved.tab) S.tab = saved.tab;
+if (!D.public && saved.money) S.money = saved.money;
+document.documentElement.dataset.theme = saved.theme || "dark";
+const persist = () => { try { localStorage.setItem("bjg-ui", JSON.stringify({tab: S.tab, money: S.money, theme: document.documentElement.dataset.theme})); } catch {} };
+
+// ---------- formatting ----------
+const isNum = v => v !== null && v !== "" && v !== undefined && !isNaN(+v);
+function amt(v, signed) {
+  if (!isNum(v)) return "–";
+  const units = S.money === "units", x = units ? +v / D.unit : +v;
+  const s = Math.abs(x).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) + (units ? "u" : "");
+  return (x < -0.004 ? "−" : signed && x > 0.004 ? "+" : "") + s;
+}
+const pct = (v, signed) => !isNum(v) ? "–" : ((signed && +v > 0 ? "+" : +v < 0 ? "−" : "") + Math.abs(+v * 100).toFixed(1) + "%");
+const odds = v => isNum(v) ? (+v).toFixed(2) : "–";
+const cls = v => !isNum(v) || Math.abs(+v) < 1e-9 ? "" : +v > 0 ? "up" : "down";
+const sportTag = s => `<span class="sport"><b>${esc(SPORT_LABEL[s] || s)}</b></span>`;
+function selLabel(b) {
+  const sel = String(b.selection), [h, a] = String(b.event).split(/\s+(?:vs\.?|v|@)\s+/i);
+  if (b.market === "1X2") return {H: h || "Home", D: "Draw", A: a || "Away"}[sel] || sel;
+  if (b.market === "ML" || b.market === "SET1") return {H: h || "Home", A: a || "Away"}[sel] || sel;
+  if (b.market === "SETS") return (sel[0] === "H" ? (h || "Home") : (a || "Away")) + " " + sel.slice(1);
+  if (b.market === "BTTS") return sel === "Y" ? "Yes" : "No";
+  if (b.market === "TOTAL") return (sel[0] === "O" ? "Over " : "Under ") + sel.slice(1);
+  if (b.market === "SPREAD") return (sel[0] === "H" ? (h || "Home") : (a || "Away")) + " " + sel.slice(1);
+  return sel;
+}
+
+// ---------- stats ----------
+function inPeriod(d) {
+  if (S.period === "all") return true;
+  const days = {"7d": 7, "30d": 30, "90d": 90}[S.period];
+  return new Date(d + "T23:59:59") >= new Date(Date.now() - days * 864e5);
+}
+function filtered({stream = true} = {}) {
+  return D.bets.filter(b => (S.sport === "all" || b.sport === S.sport)
+    && (stream ? (S.stream === "all" ? b.stream !== "gold_paper" : b.stream === S.stream) : true) && inPeriod(b.date));
+}
+const isGold = b => b.stream === "gold_club" || b.stream === "gold_paper";
+const settledOf = bs => bs.filter(b => b.result);
+const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (+a.id) - (+b.id);
+function stats(bs) {
+  const s = settledOf(bs), dec = s.filter(b => ["W", "L", "HW", "HL"].includes(b.result));
+  const staked = s.filter(b => b.result !== "V").reduce((a, b) => a + (+b.stake || 0), 0);
+  const pnl = s.reduce((a, b) => a + (+b.pnl || 0), 0);
+  const clv = bs.filter(b => isNum(b.closing_odds)).map(b => b.odds / b.closing_odds - 1);
+  return {n: s.length, open: bs.length - s.length, staked, pnl, roi: staked ? pnl / staked : null,
+    hit: dec.length ? dec.filter(b => b.result.endsWith("W")).length / dec.length : null,
+    clv: clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null, clvN: clv.length,
+    avgOdds: s.length ? s.reduce((a, b) => a + +b.odds, 0) / s.length : null,
+    w: s.filter(b => b.result.endsWith("W")).length, l: s.filter(b => b.result.endsWith("L")).length,
+    p: s.filter(b => b.result === "P" || b.result === "V").length};
+}
+function formStrip(el, bs) {
+  const last = settledOf(bs).sort(byDate).slice(-10);
+  el.innerHTML = last.map(b => { const k = b.result.endsWith("W") ? "W" : b.result.endsWith("L") ? "L" : "P";
+    return `<span class="${k}" title="${esc(b.date)} · ${esc(b.event)} · ${esc(b.result)}">${k}</span>`; }).join("");
+  el.style.display = last.length ? "" : "none";
+}
+
+// ---------- SVG charts ----------
+function svgEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; }
+function niceTicks(min, max, n = 4) {
+  if (min === max) { min -= 1; max += 1; }
+  const st0 = (max - min) / n, mag = Math.pow(10, Math.floor(Math.log10(st0)));
+  const st = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => s >= st0);
+  const out = []; for (let v = Math.floor(min / st) * st; v <= Math.ceil(max / st) * st + st / 2; v += st) out.push(+v.toFixed(10));
+  return out;
+}
+const emptyBox = (el, msg) => { el.innerHTML = `<div class="empty">${msg}</div>`; return 0; };
+
+function lineChart(el, series, labels) {
+  const W = el.clientWidth || 600, H = 260, m = {t: 12, r: series.length > 1 ? 116 : 16, b: 26, l: 58};
+  const conv = v => S.money === "units" ? v / D.unit : v;
+  const vals = series.flatMap(s => s.pts.filter(v => v != null)).map(conv);
+  if (!vals.length) return emptyBox(el, "No settled bets for these filters yet.");
+  const tk = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals));
+  const y0 = tk[0], y1 = tk[tk.length - 1], n = labels.length;
+  const X = i => m.l + (n <= 1 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (n - 1));
+  const Yc = c => H - m.b - (c - y0) / (y1 - y0) * (H - m.t - m.b);
+  const Y = v => Yc(conv(v));
+  const svg = svgEl("svg", {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Cumulative profit chart"});
+  const defs = svgEl("defs", {}, svg);
+  tk.forEach(t => {
+    svgEl("line", {x1: m.l, x2: W - m.r, y1: Yc(t), y2: Yc(t), stroke: t === 0 ? "var(--muted)" : "var(--grid)", "stroke-dasharray": t === 0 ? "3 3" : "none"}, svg);
+    svgEl("text", {x: m.l - 8, y: Yc(t) + 4, "text-anchor": "end"}, svg).textContent = t.toLocaleString() + (S.money === "units" ? "u" : "");
+  });
+  svgEl("text", {x: X(0), y: H - 6, "text-anchor": n > 1 ? "start" : "middle"}, svg).textContent = labels[0];
+  if (n > 1) svgEl("text", {x: X(n - 1), y: H - 6, "text-anchor": "end"}, svg).textContent = labels[n - 1];
+  // end labels: nudge apart so they never overlap
+  const endY = series.map(s => { const v = s.pts.filter(v => v != null).pop(); return v == null ? null : Y(v); });
+  const order = endY.map((y, i) => [y, i]).filter(p => p[0] != null).sort((a, b) => a[0] - b[0]);
+  const labelY = {};
+  order.forEach(([y, i], k) => { labelY[i] = k ? Math.max(y, labelY[order[k - 1][1]] + 14) : y; });
+  series.forEach((s, si) => {
+    const pts = s.pts.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
+    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join("");
+    if (series.length === 1 && pts.length > 1) {
+      const g = svgEl("linearGradient", {id: "ga" + si, x1: 0, x2: 0, y1: 0, y2: 1}, defs);
+      svgEl("stop", {offset: "0%", "stop-color": `var(--series-${s.slot})`, "stop-opacity": .26}, g);
+      svgEl("stop", {offset: "100%", "stop-color": `var(--series-${s.slot})`, "stop-opacity": 0}, g);
+      svgEl("path", {d: d + `L${pts[pts.length - 1][0]},${Yc(0)}L${pts[0][0]},${Yc(0)}Z`, fill: `url(#ga${si})`}, svg);
+    }
+    svgEl("path", {d, fill: "none", stroke: `var(--series-${s.slot})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+    const last = pts[pts.length - 1];
+    if (last) {
+      svgEl("circle", {cx: last[0], cy: last[1], r: 4, fill: `var(--series-${s.slot})`, stroke: "var(--surface)", "stroke-width": 2}, svg);
+      if (series.length > 1) { const t = svgEl("text", {x: last[0] + 8, y: labelY[si] + 4}, svg); t.style.fill = "var(--text-2)";
+        t.textContent = `${s.name} ${amt(s.pts.filter(v => v != null).pop(), true)}`; }
+    }
+  });
+  const cross = svgEl("line", {y1: m.t, y2: H - m.b, stroke: "var(--muted)", "stroke-dasharray": "3 3", visibility: "hidden"}, svg);
+  const dots = series.map(s => svgEl("circle", {r: 4.5, fill: `var(--series-${s.slot})`, stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden"}, svg));
+  const hit = svgEl("rect", {x: m.l - 10, y: 0, width: W - m.l - m.r + 20, height: H, fill: "transparent"}, svg);
+  const tip = document.createElement("div"); tip.className = "tip";
+  const move = cx => {
+    const i = Math.max(0, Math.min(n - 1, Math.round((cx - m.l) / ((W - m.l - m.r) / Math.max(1, n - 1)))));
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
+    let rows = "";
+    series.forEach((s, k) => { const v = s.pts[i];
+      if (v == null) return dots[k].setAttribute("visibility", "hidden");
+      dots[k].setAttribute("cx", X(i)); dots[k].setAttribute("cy", Y(v)); dots[k].setAttribute("visibility", "visible");
+      rows += `<div><span style="color:var(--series-${s.slot})">●</span> ${esc(s.name)} <b class="tnum">${amt(v, true)}</b></div>`; });
+    tip.innerHTML = `<div class="t">${esc(labels[i])}</div>${rows}`; tip.style.display = "block";
+    tip.style.left = (X(i) + 14 + 170 > W ? X(i) - 184 : X(i) + 14) + "px"; tip.style.top = m.t + "px";
+  };
+  const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); };
+  hit.addEventListener("mousemove", e => move(e.clientX - svg.getBoundingClientRect().left));
+  hit.addEventListener("touchstart", e => move(e.touches[0].clientX - svg.getBoundingClientRect().left), {passive: true});
+  hit.addEventListener("mouseleave", hide);
+  el.innerHTML = ""; el.append(svg, tip);
+}
+
+function roiBars(el, rows) {
+  if (!rows.length) return emptyBox(el, "No settled bets for these filters yet.");
+  const W = el.clientWidth || 400, bh = 24, gap = 12, m = {t: 4, r: 16, b: 22, l: 72};
+  const H = m.t + m.b + rows.length * (bh + gap) - gap, mx = Math.max(.05, ...rows.map(r => Math.abs(r.roi)));
+  const X = v => m.l + (v + mx) / (2 * mx) * (W - m.l - m.r);
+  const svg = svgEl("svg", {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "ROI by sport"});
+  [-mx, 0, mx].forEach(t => svgEl("text", {x: X(t), y: H - 5, "text-anchor": t < 0 ? "start" : t > 0 ? "end" : "middle"}, svg).textContent = pct(t, true));
+  svgEl("line", {x1: X(0), x2: X(0), y1: 0, y2: H - m.b, stroke: "var(--muted)"}, svg);
+  const tip = document.createElement("div"); tip.className = "tip";
+  rows.forEach((r, i) => {
+    const y = m.t + i * (bh + gap), x0 = X(0), w = Math.max(2, Math.abs(X(r.roi) - x0)), pos = r.roi >= 0, rad = 4;
+    const left = pos ? x0 : x0 - w;
+    const l = svgEl("text", {x: m.l - 10, y: y + bh / 2 + 4, "text-anchor": "end"}, svg); l.style.fill = "var(--text-2)"; l.textContent = SPORT_LABEL[r.k] || r.k;
+    const d = pos ? `M${left},${y}H${left + w - rad}Q${left + w},${y} ${left + w},${y + rad}V${y + bh - rad}Q${left + w},${y + bh} ${left + w - rad},${y + bh}H${left}Z`
+                  : `M${left + w},${y}H${left + rad}Q${left},${y} ${left},${y + rad}V${y + bh - rad}Q${left},${y + bh} ${left + rad},${y + bh}H${left + w}Z`;
+    const bar = svgEl("path", {d, fill: pos ? "var(--pos)" : "var(--neg)"}, svg);
+    const v = svgEl("text", {x: pos ? left + w + 6 : x0 + 6, y: y + bh / 2 + 4}, svg); v.style.fill = "var(--text)"; v.textContent = pct(r.roi, true);
+    if (pos && left + w + 56 > W) { v.setAttribute("x", left + w - 6); v.setAttribute("text-anchor", "end"); v.style.fill = "#fff"; }
+    const hit = svgEl("rect", {x: 0, y: y - gap / 2, width: W, height: bh + gap, fill: "transparent"}, svg);
+    hit.addEventListener("mousemove", () => { bar.style.opacity = .82;
+      tip.innerHTML = `<div class="t">${esc(SPORT_LABEL[r.k] || r.k)}</div><div>ROI <b>${pct(r.roi, true)}</b> · P&amp;L <b>${amt(r.pnl, true)}</b></div><div class="t">${r.w}–${r.l}–${r.p} · ${r.n} bets · CLV ${pct(r.clv, true)}</div>`;
+      tip.style.display = "block"; tip.style.left = Math.max(0, Math.min(W - 220, x0 - 100)) + "px"; tip.style.top = (y + bh + 6) + "px"; });
+    hit.addEventListener("mouseleave", () => { tip.style.display = "none"; bar.style.opacity = 1; });
+  });
+  el.innerHTML = ""; el.append(svg, tip);
+}
+
+// ---------- sortable table ----------
+function table(el, id, rows, cols, emptyMsg, limit) {
+  if (!rows.length) return emptyBox(el, emptyMsg);
+  const st = S.sort[id];
+  if (st) { const c = cols.find(c => c.k === st.k); const key = c.sv || (r => r[c.k]);
+    rows = [...rows].sort((a, b) => { const x = key(a), y = key(b);
+      return st.dir * (isNum(x) && isNum(y) ? x - y : String(x ?? "").localeCompare(String(y ?? ""))); }); }
+  const shown = limit ? rows.slice(0, limit) : rows;
+  el.innerHTML = `<table><thead><tr>${cols.map(c => {
+      const on = st && st.k === c.k;
+      return `<th class="${c.r ? "r " : ""}${c.k ? "sortable" : ""}" data-k="${c.k || ""}"${c.k ? ` tabindex="0" aria-sort="${on ? (st.dir > 0 ? "ascending" : "descending") : "none"}"` : ""}>${c.h}${on ? `<span class="arr">${st.dir > 0 ? "↑" : "↓"}</span>` : ""}</th>`; }).join("")}</tr></thead>
+    <tbody>${shown.map(r => `<tr>${cols.map(c => `<td class="${c.r ? "r" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  el.querySelectorAll("th.sortable").forEach(th => {
+    const go = () => { const k = th.dataset.k, cur = S.sort[id]; S.sort[id] = {k, dir: cur && cur.k === k ? -cur.dir : -1}; render(); };
+    th.addEventListener("click", go); th.addEventListener("keydown", e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));
+  });
+  return rows.length;
+}
+const evCell = b => `<div class="ev">${esc(b.event)}</div><div class="lg">${esc(b.league || "")}</div>`;
+const pickCell = b => `<div>${esc(selLabel(b))}</div><div class="lg">${esc(MARKET_LABEL[b.market] || b.market)}</div>`;
+const resCell = b => b.result ? `<span class="pill ${esc(b.result.replace("H", ""))}">${esc(b.result)}</span>` : `<span class="pill open">Pending</span>`;
+const verdictCell = b => b.verdict ? `<span class="pill ${esc(String(b.verdict).replace(" ", ""))}">Model ${esc(b.verdict)}</span>` : "";
+
+// ---------- controls ----------
+function seg(el, opts, key) {
+  el.innerHTML = opts.map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${S[key] === v}">${l}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S[key] = b.dataset.v; persist(); render(); }));
+}
+function controls() {
+  $("title").textContent = D.title; document.title = D.title;
+  $("mono").textContent = D.title.split(/\s+/).map(w => w[0]).join("").slice(0, 3).toUpperCase();
+  $("tagline").textContent = D.tagline;
+  $("updated").textContent = "Updated " + D.generated;
+  if (D.public) $("money").hidden = true; else seg($("money"), [["cash", D.currency], ["units", "Units"]], "money");
+  const pend = D.bets.filter(b => isGold(b) && !b.result).length;
+  const tabs = [["overview", "Overview"], ...(D.bets.some(isGold) || !D.public ? [["gold", "Gold Club", pend]] : []),
+    ["value", "Value bets", D.candidates.length], ["history", "History"]];
+  if (!tabs.some(t => t[0] === S.tab)) S.tab = "overview";
+  $("tabs").innerHTML = tabs.map(([v, l, c]) => `<button role="tab" type="button" data-v="${v}" aria-selected="${S.tab === v}">${l}${c ? `<span class="count">${c}</span>` : ""}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.tab = b.dataset.v; persist(); render(); }));
+  const present = SPORTS.filter(s => D.bets.some(b => b.sport === s) || D.candidates.some(c => c.sport === s));
+  $("f-sport").innerHTML = [["all", "All sports"], ...(present.length ? present : SPORTS).map(s => [s, SPORT_LABEL[s]])]
+    .map(([v, l]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${S.sport === v}">${l}</button>`).join("");
+  $("f-sport").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.sport = b.dataset.v; render(); }));
+  const streamOpts = [["model", "Model"], ["gold_club", "Gold Club"], ["manual", "Manual"]]
+    .filter(([k]) => !D.public || D.bets.some(b => b.stream === k));
+  seg($("f-stream"), [["all", "All"], ...streamOpts], "stream");
+  seg($("f-period"), [["7d", "7D"], ["30d", "30D"], ["90d", "90D"], ["all", "All"]], "period");
+  seg($("g-show"), [["all", "All"], ["open", "Pending"], ["settled", "Settled"]], "gShow");
+  $("theme").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; persist(); render(); };
+  $("h-search").addEventListener("input", e => { S.search = e.target.value.toLowerCase(); S.hLimit = 50; render(); });
+  $("h-more").onclick = () => { S.hLimit += 50; render(); };
+  $("g-more").onclick = () => { S.gLimit += 12; render(); };
+  $("foot").innerHTML = D.public ? "Results shown in units (1u = standard stake). Past results don't guarantee future ones. 18+ · Please bet responsibly."
+    : "Private view · rebuild with <code>python bjg.py dashboard</code> · Bet responsibly.";
+}
+function syncControls() {
+  const keyOf = {money: "money", "f-sport": "sport", "f-stream": "stream", "f-period": "period", "g-show": "gShow"};
+  document.querySelectorAll("button[aria-pressed]").forEach(b => { const k = keyOf[b.parentElement.id]; if (k) b.setAttribute("aria-pressed", S[k] === b.dataset.v); });
+  $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", S.tab === b.dataset.v));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + S.tab));
+  $("f-stream").style.display = (S.tab === "gold" || S.tab === "value") ? "none" : "";
+  $("f-period").style.display = S.tab === "value" ? "none" : "";
+}
+const kpi = (l, v, s, c = "", tip = "") => `<div class="kpi"><div class="l">${l}${tip ? ` <span class="info" title="${esc(tip)}">i</span>` : ""}</div><div class="v tnum ${c}">${v}</div><div class="s">${s}</div></div>`;
+const CLV_TIP = "How much better our price was than the final price before the start. Steady positive CLV is the best sign of a real edge.";
+
+// ---------- panels ----------
+function overview() {
+  const bs = filtered(), s = stats(bs), open = bs.filter(b => !b.result);
+  $("o-pnl").textContent = amt(s.pnl, true); $("o-pnl").className = "big tnum " + cls(s.pnl);
+  $("o-meta").textContent = `${s.w}–${s.l}–${s.p} record · ${s.n} settled · ${amt(s.staked)} staked`;
+  formStrip($("o-form"), bs);
+  const tiles = [
+    D.bankroll ? kpi("Bankroll", amt(D.bankroll.current), `start ${amt(D.bankroll.start)} · peak ${amt(D.bankroll.peak)}`)
+               : kpi("Units won", amt(s.pnl, true), "1u = standard stake", cls(s.pnl)),
+    kpi("ROI", pct(s.roi, true), "profit ÷ staked", cls(s.roi)),
+    kpi("Hit rate", pct(s.hit), s.avgOdds ? `avg odds ${odds(s.avgOdds)}` : "wins ÷ decided"),
+    kpi("Closing line value", pct(s.clv, true), s.clvN ? `${s.clvN} bets with closing odds` : "log closing odds", cls(s.clv), CLV_TIP),
+    kpi("Pending", open.length, `${amt(open.reduce((a, b) => a + (+b.stake || 0), 0))} at stake`),
+    kpi("Bets", s.n + s.open, `${s.n} settled`),
+  ];
+  $("o-kpis").innerHTML = tiles.join("");
+
+  const st = settledOf(bs).sort(byDate), dates = [...new Set(st.map(b => b.date))];
+  const streams = Object.keys(STREAMS).filter(k => st.some(b => b.stream === k));
+  const multi = streams.length > 1;
+  const series = (multi ? streams : ["all"]).map(k => {
+    let run = 0; const byD = {};
+    st.filter(b => !multi || b.stream === k).forEach(b => { run += +b.pnl || 0; byD[b.date] = run; });
+    let cur = null;
+    return {name: multi ? STREAMS[k] : "Profit", slot: multi ? STREAM_SLOT[k] : (STREAM_SLOT[streams[0]] || 1),
+      pts: dates.map(d => (d in byD ? (cur = byD[d]) : cur))};
+  });
+  $("o-legend").innerHTML = multi ? series.map(s => `<span><i style="background:var(--series-${s.slot})"></i>${esc(s.name)}</span>`).join("") : "";
+  lineChart($("o-line"), series, dates);
+  roiBars($("o-bars"), SPORTS.map(k => ({k, ...stats(bs.filter(b => b.sport === k))})).filter(r => r.n && r.roi != null));
+
+  $("o-open-sub").textContent = open.length ? `${open.length} waiting on results` : "";
+  table($("o-open"), "open", open, [
+    {h: "Date", k: "date"}, {h: "Event", k: "event", f: evCell}, {h: "Pick", f: pickCell},
+    {h: "Odds", k: "odds", r: 1, f: b => odds(b.odds)}, {h: "Stake", k: "stake", r: 1, f: b => amt(b.stake)},
+    {h: "Stream", k: "stream", f: b => esc(STREAMS[b.stream] || b.stream)}], "Nothing pending.");
+  table($("o-src"), "src", D.sources.filter(r => S.sport === "all" || r.sport === S.sport), [
+    {h: "Source", k: "source", f: r => `<span style="text-transform:capitalize">${esc(r.source)}</span>`}, {h: "Sport", k: "sport", f: r => sportTag(r.sport)},
+    {h: "Status", k: "status", f: r => `<span class="pill st-${esc(r.status)}">${esc(r.status)}</span>`},
+    {h: "Graded", k: "n", r: 1}, {h: "Brier", k: "brier", r: 1, f: r => (+r.brier).toFixed(3)},
+    {h: "vs market", k: "skill", r: 1, f: r => isNum(r.skill) ? `<span class="${cls(r.skill)}" title="Market Brier ${(+r.market_brier).toFixed(3)} on ${r.n_vs_market} picks">${(r.skill > 0 ? "+" : r.skill < 0 ? "−" : "") + Math.abs(r.skill).toFixed(4)}</span>` : "–"},
+    {h: "Hit rate", k: "hit_rate", r: 1, f: r => pct(r.hit_rate)}],
+    "Nothing graded yet. Run <code>python bjg.py grade</code> after games finish.");
+}
+
+function gold() {
+  const bs = filtered({stream: false}).filter(isGold), s = stats(bs);
+  $("g-pnl").textContent = amt(s.pnl, true); $("g-pnl").className = "big tnum " + cls(s.pnl);
+  $("g-meta").textContent = `${s.w}–${s.l}–${s.p} record · ${s.n} settled · ${s.open} pending`;
+  formStrip($("g-form"), bs);
+  $("g-kpis").innerHTML = [
+    kpi("ROI", pct(s.roi, true), "profit ÷ staked", cls(s.roi)),
+    kpi("Hit rate", pct(s.hit), s.avgOdds ? `avg odds ${odds(s.avgOdds)}` : "wins ÷ decided"),
+    kpi("Closing line value", pct(s.clv, true), s.clvN ? `${s.clvN} with closing odds` : "log closing odds", cls(s.clv), CLV_TIP),
+    kpi("Staked", amt(s.staked), "on settled picks"),
+    kpi("Model agrees", bs.filter(b => b.verdict === "agrees").length, `of ${bs.length} picks`),
+    kpi("Review progress", `${Math.min(s.n, D.reviewAfter)}/${D.reviewAfter}`, s.n >= D.reviewAfter ? "ready for review" : "settled picks before review", "",
+      `The rules call for a review of the Gold Club stream after ${D.reviewAfter} settled picks.`),
+  ].join("");
+  $("g-verdicts").innerHTML = [["agrees", "Model agrees"], ["neutral", "Model neutral"], ["disagrees", "Model disagrees"]].map(([k, l]) => {
+    const x = stats(bs.filter(b => b.verdict === k));
+    return `<div class="vcard"><div class="h"><span class="pill ${k}">${l}</span><span class="rec">${x.n + x.open} picks</span></div>
+      <div class="roi tnum ${cls(x.roi)}">${pct(x.roi, true)}</div><div class="rec">ROI · ${x.w}–${x.l}–${x.p} · ${amt(x.pnl, true)}</div></div>`; }).join("");
+  const list = bs.filter(b => S.gShow === "all" || (S.gShow === "open" ? !b.result : b.result))
+    .sort((a, b) => (a.result ? 1 : 0) - (b.result ? 1 : 0) || -byDate(a, b));
+  $("g-picks").innerHTML = list.length ? list.slice(0, S.gLimit).map(b => `
+    <article class="pick ${b.result ? "" : "isopen"}">
+      <div class="h">${sportTag(b.sport)}${b.stream === "gold_paper" ? `<span class="pill">Paper</span>` : ""}<span class="lg">${esc(b.date)}${b.league ? " · " + esc(b.league) : ""}</span></div>
+      <div class="ev">${esc(b.event)}</div>
+      <div class="sel"><span class="m">${esc(MARKET_LABEL[b.market] || b.market)}<b>${esc(selLabel(b))}</b></span>
+        <span class="r"><span class="odds tnum">${odds(b.odds)}</span><span class="lg" style="display:block">stake ${amt(b.stake)}</span></span></div>
+      <div class="f"><span>${verdictCell(b)}</span><span class="res">${resCell(b)}${b.result ? `<b class="tnum ${cls(b.pnl)}">${amt(b.pnl, true)}</b>` : ""}</span></div>
+    </article>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">No Gold Club singles here yet.${D.public ? "" : ` Add one: <code>python bjg.py gold nfl "Chiefs vs Bills" SPREAD H-2.5 --odds 1.91</code>`}</div>`;
+  $("g-more").hidden = list.length <= S.gLimit;
+}
+
+function value() {
+  const rows = D.candidates.filter(c => S.sport === "all" || c.sport === S.sport);
+  const mx = Math.max(.1, ...rows.map(r => +r.edge || 0));
+  table($("v-table"), "value", rows, [
+    {h: "Date", k: "date"}, {h: "Sport", k: "sport", f: r => sportTag(r.sport)}, {h: "Event", k: "event", f: evCell}, {h: "Pick", f: pickCell},
+    {h: "Best odds", k: "best_odds", r: 1, f: r => `<b class="tnum" style="color:var(--gold)">${odds(r.best_odds)}</b>${r.book ? `<div class="lg">${esc(r.book)}</div>` : ""}`},
+    {h: "Market", k: "p_market", r: 1, f: r => pct(r.p_market)}, {h: "Model", k: "p_model", r: 1, f: r => pct(r.p_model)},
+    {h: "Edge", k: "edge", f: r => `<span class="edge"><span class="bar"><i style="width:${Math.max(4, (+r.edge || 0) / mx * 100)}%"></i></span><b class="tnum">${pct(r.edge, true)}</b></span>`},
+    {h: "Sources", k: "agree", r: 1}, {h: "Stake", k: "stake", r: 1, f: r => amt(r.stake)}],
+    D.public ? "No value bets posted right now." : "No value bets right now. Run <code>python bjg.py evaluate</code> after loading picks and odds.");
+}
+
+function history() {
+  let rows = filtered();
+  if (S.search) rows = rows.filter(b => [b.event, b.league, b.market, MARKET_LABEL[b.market], selLabel(b), SPORT_LABEL[b.sport], STREAMS[b.stream]].join(" ").toLowerCase().includes(S.search));
+  rows.sort((a, b) => -byDate(a, b));
+  const total = table($("h-table"), "hist", rows, [
+    {h: "#", k: "id", sv: r => +r.id}, {h: "Date", k: "date"}, {h: "Sport", k: "sport", f: r => sportTag(r.sport)},
+    {h: "Event", k: "event", f: evCell}, {h: "Pick", f: pickCell},
+    {h: "Odds", k: "odds", r: 1, f: b => odds(b.odds)}, {h: "Close", k: "closing_odds", r: 1, f: b => odds(b.closing_odds)},
+    {h: "Stake", k: "stake", r: 1, f: b => amt(b.stake)}, {h: "Result", k: "result", f: resCell},
+    {h: "P&amp;L", k: "pnl", r: 1, f: b => b.result ? `<b class="tnum ${cls(b.pnl)}">${amt(b.pnl, true)}</b>` : "–"},
+    {h: "Stream", k: "stream", f: b => esc(STREAMS[b.stream] || b.stream)}],
+    S.search ? "No bets match that search." : "No bets for these filters.", S.hLimit);
+  $("h-more").hidden = !total || total <= S.hLimit;
+}
+
+function render() { syncControls(); ({overview, gold, value, history})[S.tab](); }
+controls(); render();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
+</script>
+</body>
+</html>

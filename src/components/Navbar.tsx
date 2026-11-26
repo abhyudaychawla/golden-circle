@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const navLinks = [
-  { label: "Overview", href: "#overview" },
-  { label: "Modules", href: "#modules" },
-  { label: "Statistics", href: "#statistics" },
+  { label: "Overview", href: "/#overview" },
+  { label: "Modules", href: "/#modules" },
+  { label: "Statistics", href: "/#statistics" },
+  { label: "Gambles", href: "/gambles" },
 ];
 
 export default function Navbar() {
