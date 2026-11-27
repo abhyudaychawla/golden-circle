@@ -71,6 +71,17 @@ button { font: inherit; color: inherit; }
 .chip:hover { border-color: var(--gold-line); color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold-line); color: var(--text); }
 .spacer { flex: 1; }
+.sportbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding-top: 4px; padding-bottom: 14px; }
+@media (max-width: 900px) { .sportbar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .sportbar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sport-tab { text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: border-color .15s, transform .15s; }
+.sport-tab:hover { border-color: var(--gold-line); transform: translateY(-1px); }
+.sport-tab[aria-selected="true"] { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), transparent 80%), var(--surface); box-shadow: 0 0 0 1px var(--gold-line); }
+.sport-tab .nm { font-weight: 600; font-size: 13.5px; display: flex; align-items: center; gap: 7px; }
+.sport-tab .ic { font-size: 16px; line-height: 1; }
+.sport-tab .rec { color: var(--muted); font-size: 11.5px; }
+.sport-tab .pl { font-size: 15px; font-weight: 650; }
+.sport-tab .pend { color: var(--gold); font-size: 11px; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* ---------- layout ---------- */
@@ -194,11 +205,12 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 26px
         <button class="icon-btn" id="theme" type="button" title="Light / dark" aria-label="Toggle light or dark theme">◐</button>
       </div>
     </div>
+    <div class="wrap"><div class="sportbar" id="sportbar" role="tablist" aria-label="Sport"></div></div>
     <div class="wrap tabs-wrap"><div class="tabs" role="tablist" id="tabs"></div></div>
   </div>
 
   <div class="filters"><div class="wrap">
-    <div class="chips" id="f-sport" role="group" aria-label="Sport"></div>
+    <span class="sub" id="f-sportlabel"></span>
     <div class="seg" id="f-stream" role="group" aria-label="Stream"></div>
     <span class="spacer"></span>
     <div class="seg" id="f-period" role="group" aria-label="Period"></div>
@@ -208,7 +220,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 26px
     <section class="panel" id="p-overview" role="tabpanel">
       <div class="row r-hero">
         <div class="card hero">
-          <div class="label">Profit / loss</div>
+          <div class="label" id="o-label">Profit / loss</div>
           <div class="big tnum" id="o-pnl"></div>
           <div class="meta" id="o-meta"></div>
           <div class="form" id="o-form" data-label="Last 10"></div>
@@ -272,7 +284,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 26px
 </div>
 
 <script>
-const D = {"title": "Brown Jesus Gambles", "tagline": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB \u00b7 NBA", "generated": "2026-11-26 18:06", "public": true, "currency": "USD", "unit": 100.0, "bankroll": null, "reviewAfter": 100, "bets": [{"id": "1", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Zverev vs Fils", "market": "SET1", "selection": "H", "odds": 1.3846, "stake": 260.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.3636, "result": "W", "pnl": 100.0}, {"id": "2", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Shelton", "market": "ML", "selection": "H", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "W", "pnl": 100.0}, {"id": "3", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Medvedev", "market": "SETS", "selection": "H2-0", "odds": 1.8333, "stake": 120.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.6897, "result": "W", "pnl": 100.0}, {"id": "4", "date": "2026-11-26", "sport": "football", "league": "Europa League", "event": "Celta Vigo vs Bournemouth", "market": "1X2", "selection": "A", "odds": 2.04, "stake": 100.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 2.04, "result": "W", "pnl": 104.0}, {"id": "5", "date": "2026-11-27", "sport": "football", "league": "Serie A", "event": "Venezia vs Bologna", "market": "TOTAL", "selection": "U2.5", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": ""}, {"id": "6", "date": "2026-11-28", "sport": "football", "league": "Parlay", "event": "Real Madrid vs Alaves / PSG vs Lorient / Leeds vs Coventry", "market": "PARLAY", "selection": "Over 2.5 goals x3: Real Madrid-Alaves, PSG-Lorient, Leeds-Coventry", "odds": 3.13, "stake": 50.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": ""}], "candidates": [], "sources": []};
+const D = {"title": "Brown Jesus Gambles", "tagline": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB \u00b7 NBA", "generated": "2026-11-26 21:42", "public": true, "currency": "USD", "unit": 100.0, "bankroll": null, "reviewAfter": 100, "bets": [{"id": "1", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Zverev vs Fils", "market": "SET1", "selection": "H", "odds": 1.3846, "stake": 260.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.3636, "result": "W", "pnl": 100.0}, {"id": "2", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Shelton", "market": "ML", "selection": "H", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "W", "pnl": 100.0}, {"id": "3", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Medvedev", "market": "SETS", "selection": "H2-0", "odds": 1.8333, "stake": 120.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.6897, "result": "W", "pnl": 100.0}, {"id": "4", "date": "2026-11-26", "sport": "football", "league": "Europa League", "event": "Celta Vigo vs Bournemouth", "market": "1X2", "selection": "A", "odds": 2.04, "stake": 100.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 2.04, "result": "W", "pnl": 104.0}, {"id": "5", "date": "2026-11-27", "sport": "football", "league": "Serie A", "event": "Venezia vs Bologna", "market": "TOTAL", "selection": "U2.5", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": ""}, {"id": "6", "date": "2026-11-28", "sport": "football", "league": "Parlay", "event": "Real Madrid vs Alaves / PSG vs Lorient / Leeds vs Coventry", "market": "PARLAY", "selection": "Over 2.5 goals x3: Real Madrid-Alaves, PSG-Lorient, Leeds-Coventry", "odds": 3.13, "stake": 50.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": ""}, {"id": "7", "date": "2026-11-26", "sport": "nfl", "league": "NFL", "event": "Eagles @ Cowboys / Chiefs @ Bills", "market": "PARLAY", "selection": "LIVE: Bills ML + Eagles +17.5", "odds": 3.64, "stake": 50.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": ""}], "candidates": [], "sources": []};
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -287,9 +299,10 @@ const S = {tab: "overview", sport: "all", stream: "all", period: "all", money: D
   sort: {}, search: "", hLimit: 50, gLimit: 12, gShow: "all"};
 const saved = (() => { try { return JSON.parse(localStorage.getItem("bjg-ui") || "{}"); } catch { return {}; } })();
 if (saved.tab) S.tab = saved.tab;
+if (saved.sport) S.sport = saved.sport;
 if (!D.public && saved.money) S.money = saved.money;
 document.documentElement.dataset.theme = saved.theme || "dark";
-const persist = () => { try { localStorage.setItem("bjg-ui", JSON.stringify({tab: S.tab, money: S.money, theme: document.documentElement.dataset.theme})); } catch {} };
+const persist = () => { try { localStorage.setItem("bjg-ui", JSON.stringify({tab: S.tab, sport: S.sport, money: S.money, theme: document.documentElement.dataset.theme})); } catch {} };
 
 // ---------- formatting ----------
 const isNum = v => v !== null && v !== "" && v !== undefined && !isNaN(+v);
@@ -486,10 +499,6 @@ function controls() {
   if (!tabs.some(t => t[0] === S.tab)) S.tab = "overview";
   $("tabs").innerHTML = tabs.map(([v, l, c]) => `<button role="tab" type="button" data-v="${v}" aria-selected="${S.tab === v}">${l}${c ? `<span class="count">${c}</span>` : ""}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.tab = b.dataset.v; persist(); render(); }));
-  const present = SPORTS.filter(s => D.bets.some(b => b.sport === s) || D.candidates.some(c => c.sport === s));
-  $("f-sport").innerHTML = [["all", "All sports"], ...(present.length ? present : SPORTS).map(s => [s, SPORT_LABEL[s]])]
-    .map(([v, l]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${S.sport === v}">${l}</button>`).join("");
-  $("f-sport").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.sport = b.dataset.v; render(); }));
   const streamOpts = [["model", "Model"], ["gold_club", "Gold Club"], ["manual", "Manual"]]
     .filter(([k]) => !D.public || D.bets.some(b => b.stream === k));
   seg($("f-stream"), [["all", "All"], ...streamOpts], "stream");
@@ -503,7 +512,7 @@ function controls() {
     : "Private view · rebuild with <code>python bjg.py dashboard</code> · Bet responsibly.";
 }
 function syncControls() {
-  const keyOf = {money: "money", "f-sport": "sport", "f-stream": "stream", "f-period": "period", "g-show": "gShow"};
+  const keyOf = {money: "money", "f-stream": "stream", "f-period": "period", "g-show": "gShow"};
   document.querySelectorAll("button[aria-pressed]").forEach(b => { const k = keyOf[b.parentElement.id]; if (k) b.setAttribute("aria-pressed", S[k] === b.dataset.v); });
   $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", S.tab === b.dataset.v));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + S.tab));
@@ -516,6 +525,7 @@ const CLV_TIP = "How much better our price was than the final price before the s
 // ---------- panels ----------
 function overview() {
   const bs = filtered(), s = stats(bs), open = bs.filter(b => !b.result);
+  $("o-label").textContent = (S.sport === "all" ? "All sports" : SPORT_LABEL[S.sport]) + " · profit / loss";
   $("o-pnl").textContent = amt(s.pnl, true); $("o-pnl").className = "big tnum " + cls(s.pnl);
   $("o-meta").textContent = `${s.w}–${s.l}–${s.p} record · ${s.n} settled · ${amt(s.staked)} staked`;
   formStrip($("o-form"), bs);
@@ -617,7 +627,22 @@ function history() {
   $("h-more").hidden = !total || total <= S.hLimit;
 }
 
-function render() { syncControls(); ({overview, gold, value, history})[S.tab](); }
+const SPORT_ICON = {all: "◎", football: "⚽", tennis: "🎾", nfl: "🏈", cfb: "🏟️", nba: "🏀"};
+function sportBar() {
+  const base = D.bets.filter(b => (S.stream === "all" ? b.stream !== "gold_paper" : b.stream === S.stream) && inPeriod(b.date));
+  $("sportbar").innerHTML = ["all", ...SPORTS].map(k => {
+    const bs = k === "all" ? base : base.filter(b => b.sport === k), st = stats(bs);
+    const name = k === "all" ? "All sports" : SPORT_LABEL[k];
+    const rec = st.n ? `${st.w}–${st.l}–${st.p} · ROI ${pct(st.roi, true)}` : "no settled bets";
+    return `<button class="sport-tab" role="tab" type="button" data-v="${k}" aria-selected="${S.sport === k}">
+      <span class="nm"><span class="ic" aria-hidden="true">${SPORT_ICON[k]}</span>${name}</span>
+      <span class="pl tnum ${cls(st.pnl)}">${st.n ? amt(st.pnl, true) : "–"}</span>
+      <span class="rec">${rec}</span>${st.open ? `<span class="pend">● ${st.open} pending</span>` : ""}</button>`;
+  }).join("");
+  $("sportbar").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.sport = b.dataset.v; persist(); render(); }));
+  $("f-sportlabel").textContent = S.sport === "all" ? "Showing all sports" : `Showing ${SPORT_LABEL[S.sport]} only`;
+}
+function render() { syncControls(); sportBar(); ({overview, gold, value, history})[S.tab](); }
 controls(); render();
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
 </script>
