@@ -71,6 +71,18 @@ button { font: inherit; color: inherit; }
 .chip:hover { border-color: var(--gold-line); color: var(--text); }
 .chip[aria-pressed="true"] { background: var(--gold-soft); border-color: var(--gold-line); color: var(--text); }
 .spacer { flex: 1; }
+.tipbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 2px; padding-bottom: 10px; }
+@media (max-width: 700px) { .tipbar { grid-template-columns: 1fr; } }
+.tip-tab { text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 12px 14px; cursor: pointer; display: flex; gap: 12px; align-items: center; color: var(--text); transition: border-color .15s, transform .15s; }
+.tip-tab:hover { border-color: var(--gold-line); transform: translateY(-1px); }
+.tip-tab[aria-selected="true"] { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-soft), transparent 80%), var(--surface); box-shadow: 0 0 0 1px var(--gold-line); }
+.tip-tab .av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; letter-spacing: .04em; color: #0a0a0a; background: linear-gradient(135deg, #e6cf9a, #b8904f); }
+.tip-tab .av.all { background: var(--surface-2); color: var(--gold); border: 1px solid var(--gold-line); }
+.tip-tab .tx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.tip-tab .nm { font-weight: 650; font-size: 14px; }
+.tip-tab .fc { font-size: 11.5px; color: var(--muted); }
+.tip-tab .rc { font-size: 12px; color: var(--text-2); }
+.tip-tab .rc b { font-weight: 650; }
 .sportbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding-top: 4px; padding-bottom: 14px; }
 @media (max-width: 900px) { .sportbar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .sportbar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -205,6 +217,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 26px
         <button class="icon-btn" id="theme" type="button" title="Light / dark" aria-label="Toggle light or dark theme">◐</button>
       </div>
     </div>
+    <div class="wrap"><div class="tipbar" id="tipbar" role="tablist" aria-label="Tipster"></div></div>
     <div class="wrap"><div class="sportbar" id="sportbar" role="tablist" aria-label="Sport"></div></div>
     <div class="wrap tabs-wrap"><div class="tabs" role="tablist" id="tabs"></div></div>
   </div>
@@ -284,7 +297,7 @@ footer { color: var(--muted); font-size: 12px; text-align: center; padding: 26px
 </div>
 
 <script>
-const D = {"title": "Brown Jesus Gambles", "tagline": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB \u00b7 NBA", "generated": "2026-11-27 10:50", "public": true, "currency": "USD", "unit": 100.0, "bankroll": null, "reviewAfter": 100, "bets": [{"id": "1", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Zverev vs Fils", "market": "SET1", "selection": "H", "odds": 1.3846, "stake": 260.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.3636, "result": "W", "pnl": 100.0}, {"id": "2", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Shelton", "market": "ML", "selection": "H", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "W", "pnl": 100.0}, {"id": "3", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Medvedev", "market": "SETS", "selection": "H2-0", "odds": 1.8333, "stake": 120.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.6897, "result": "W", "pnl": 100.0}, {"id": "4", "date": "2026-11-26", "sport": "football", "league": "Europa League", "event": "Celta Vigo vs Bournemouth", "market": "1X2", "selection": "A", "odds": 2.04, "stake": 100.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 2.04, "result": "W", "pnl": 104.0}, {"id": "5", "date": "2026-11-27", "sport": "football", "league": "Serie A", "event": "Venezia vs Bologna", "market": "TOTAL", "selection": "U2.5", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": ""}, {"id": "6", "date": "2026-11-28", "sport": "football", "league": "Parlay", "event": "Real Madrid vs Alaves / PSG vs Lorient / Leeds vs Coventry", "market": "PARLAY", "selection": "Over 2.5 goals x3: Real Madrid-Alaves, PSG-Lorient, Leeds-Coventry", "odds": 3.13, "stake": 50.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": ""}, {"id": "7", "date": "2026-11-26", "sport": "nfl", "league": "NFL", "event": "Eagles @ Cowboys / Chiefs @ Bills", "market": "PARLAY", "selection": "LIVE: Bills ML + Eagles +17.5", "odds": 3.64, "stake": 50.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "W", "pnl": 132.0}], "candidates": [], "sources": [{"source": "pronosticos", "sport": "football", "status": "trusted", "n": 182, "n_vs_market": 0, "brier": 0.1969, "market_brier": null, "skill": null, "hit_rate": 0.7079, "advice": "collecting (0/100 vs market)"}]};
+const D = {"title": "The Parlay Chapel", "tagline": "Two tipsters \u00b7 every bet on the record", "generated": "2026-11-27 14:26", "public": true, "currency": "USD", "unit": 100.0, "bankroll": null, "reviewAfter": 100, "tipsters": [{"name": "Brown Jesus", "focus": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB", "blurb": "Value hunter. Prices every pick against the sharp market and the closing line."}, {"name": "Pope of Gold", "focus": "Basketball", "blurb": "NBA specialist. Sides, totals and player props, blessed before tip-off."}], "bets": [{"id": "1", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Zverev vs Fils", "market": "SET1", "selection": "H", "odds": 1.3846, "stake": 260.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.3636, "result": "W", "pnl": 100.0, "tipster": "Brown Jesus"}, {"id": "2", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Shelton", "market": "ML", "selection": "H", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "W", "pnl": 100.0, "tipster": "Brown Jesus"}, {"id": "3", "date": "2026-11-26", "sport": "tennis", "league": "", "event": "Alcaraz vs Medvedev", "market": "SETS", "selection": "H2-0", "odds": 1.8333, "stake": 120.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 1.6897, "result": "W", "pnl": 100.0, "tipster": "Brown Jesus"}, {"id": "4", "date": "2026-11-26", "sport": "football", "league": "Europa League", "event": "Celta Vigo vs Bournemouth", "market": "1X2", "selection": "A", "odds": 2.04, "stake": 100.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": 2.04, "result": "W", "pnl": 104.0, "tipster": "Brown Jesus"}, {"id": "5", "date": "2026-11-27", "sport": "football", "league": "Serie A", "event": "Venezia vs Bologna", "market": "TOTAL", "selection": "U2.5", "odds": 1.8696, "stake": 115.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": "", "tipster": "Brown Jesus"}, {"id": "6", "date": "2026-11-28", "sport": "football", "league": "Parlay", "event": "Real Madrid vs Alaves / PSG vs Lorient / Leeds vs Coventry", "market": "PARLAY", "selection": "Real Madrid-Alaves O2.5 + PSG-Lorient O2.5 + Leeds ML (-200)", "odds": 3.13, "stake": 50.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "", "pnl": "", "tipster": "Brown Jesus"}, {"id": "7", "date": "2026-11-26", "sport": "nfl", "league": "NFL", "event": "Eagles @ Cowboys / Chiefs @ Bills", "market": "PARLAY", "selection": "LIVE: Bills ML + Eagles +17.5", "odds": 3.64, "stake": 50.0, "stream": "manual", "p_model": "", "edge": "", "verdict": "", "closing_odds": "", "result": "W", "pnl": 132.0, "tipster": "Brown Jesus"}], "candidates": [], "sources": [{"source": "pronosticos", "sport": "football", "status": "trusted", "n": 182, "n_vs_market": 0, "brier": 0.1969, "market_brier": null, "skill": null, "hit_rate": 0.7079, "advice": "collecting (0/100 vs market)"}]};
 const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -295,14 +308,15 @@ const STREAM_SLOT = {model: 1, gold_club: 2, manual: 3};
 const MARKET_LABEL = {"1X2": "Match result", ML: "Moneyline", SPREAD: "Spread", TOTAL: "Total", BTTS: "Both teams to score", SET1: "First set", SETS: "Set betting", PARLAY: "Parlay"};
 
 // ---------- state ----------
-const S = {tab: "overview", sport: "all", stream: "all", period: "all", money: D.public ? "units" : "cash",
+const S = {tab: "overview", tipster: "all", sport: "all", stream: "all", period: "all", money: D.public ? "units" : "cash",
   sort: {}, search: "", hLimit: 50, gLimit: 12, gShow: "all"};
 const saved = (() => { try { return JSON.parse(localStorage.getItem("bjg-ui") || "{}"); } catch { return {}; } })();
 if (saved.tab) S.tab = saved.tab;
 if (saved.sport) S.sport = saved.sport;
+if (saved.tipster && (D.tipsters || []).some(t => t.name === saved.tipster)) S.tipster = saved.tipster;
 if (!D.public && saved.money) S.money = saved.money;
 document.documentElement.dataset.theme = saved.theme || "dark";
-const persist = () => { try { localStorage.setItem("bjg-ui", JSON.stringify({tab: S.tab, sport: S.sport, money: S.money, theme: document.documentElement.dataset.theme})); } catch {} };
+const persist = () => { try { localStorage.setItem("bjg-ui", JSON.stringify({tab: S.tab, tipster: S.tipster, sport: S.sport, money: S.money, theme: document.documentElement.dataset.theme})); } catch {} };
 
 // ---------- formatting ----------
 const isNum = v => v !== null && v !== "" && v !== undefined && !isNaN(+v);
@@ -334,9 +348,11 @@ function inPeriod(d) {
   return new Date(d + "T23:59:59") >= new Date(Date.now() - days * 864e5);
 }
 function filtered({stream = true} = {}) {
-  return D.bets.filter(b => (S.sport === "all" || b.sport === S.sport)
+  return D.bets.filter(b => (S.sport === "all" || b.sport === S.sport) && tipOk(b)
     && (stream ? (S.stream === "all" ? b.stream !== "gold_paper" : b.stream === S.stream) : true) && inPeriod(b.date));
 }
+const tipOk = b => S.tipster === "all" || b.tipster === S.tipster;
+const initials = n => n.split(/\s+/).filter(w => !/^(of|the)$/i.test(w)).map(w => w[0]).join("").slice(0, 2).toUpperCase();
 const isGold = b => b.stream === "gold_club" || b.stream === "gold_paper";
 const settledOf = bs => bs.filter(b => b.result);
 const byDate = (a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (+a.id) - (+b.id);
@@ -558,6 +574,7 @@ function overview() {
   table($("o-open"), "open", open, [
     {h: "Date", k: "date"}, {h: "Event", k: "event", f: evCell}, {h: "Pick", f: pickCell},
     {h: "Odds", k: "odds", r: 1, f: b => odds(b.odds)}, {h: "Stake", k: "stake", r: 1, f: b => amt(b.stake)},
+    {h: "Tipster", k: "tipster", f: b => esc(b.tipster || "")},
     {h: "Stream", k: "stream", f: b => esc(STREAMS[b.stream] || b.stream)}], "Nothing pending.");
   table($("o-src"), "src", D.sources.filter(r => S.sport === "all" || r.sport === S.sport), [
     {h: "Source", k: "source", f: r => `<span style="text-transform:capitalize">${esc(r.source)}</span>`}, {h: "Sport", k: "sport", f: r => sportTag(r.sport)},
@@ -614,7 +631,7 @@ function value() {
 
 function history() {
   let rows = filtered();
-  if (S.search) rows = rows.filter(b => [b.event, b.league, b.market, MARKET_LABEL[b.market], selLabel(b), SPORT_LABEL[b.sport], STREAMS[b.stream]].join(" ").toLowerCase().includes(S.search));
+  if (S.search) rows = rows.filter(b => [b.event, b.league, b.market, MARKET_LABEL[b.market], selLabel(b), SPORT_LABEL[b.sport], STREAMS[b.stream], b.tipster].join(" ").toLowerCase().includes(S.search));
   rows.sort((a, b) => -byDate(a, b));
   const total = table($("h-table"), "hist", rows, [
     {h: "#", k: "id", sv: r => +r.id}, {h: "Date", k: "date"}, {h: "Sport", k: "sport", f: r => sportTag(r.sport)},
@@ -622,6 +639,7 @@ function history() {
     {h: "Odds", k: "odds", r: 1, f: b => odds(b.odds)}, {h: "Close", k: "closing_odds", r: 1, f: b => odds(b.closing_odds)},
     {h: "Stake", k: "stake", r: 1, f: b => amt(b.stake)}, {h: "Result", k: "result", f: resCell},
     {h: "P&amp;L", k: "pnl", r: 1, f: b => b.result ? `<b class="tnum ${cls(b.pnl)}">${amt(b.pnl, true)}</b>` : "–"},
+    {h: "Tipster", k: "tipster", f: b => esc(b.tipster || "")},
     {h: "Stream", k: "stream", f: b => esc(STREAMS[b.stream] || b.stream)}],
     S.search ? "No bets match that search." : "No bets for these filters.", S.hLimit);
   $("h-more").hidden = !total || total <= S.hLimit;
@@ -629,7 +647,7 @@ function history() {
 
 const SPORT_ICON = {all: "◎", football: "⚽", tennis: "🎾", nfl: "🏈", cfb: "🏟️", nba: "🏀"};
 function sportBar() {
-  const base = D.bets.filter(b => (S.stream === "all" ? b.stream !== "gold_paper" : b.stream === S.stream) && inPeriod(b.date));
+  const base = D.bets.filter(b => tipOk(b) && (S.stream === "all" ? b.stream !== "gold_paper" : b.stream === S.stream) && inPeriod(b.date));
   $("sportbar").innerHTML = ["all", ...SPORTS].map(k => {
     const bs = k === "all" ? base : base.filter(b => b.sport === k), st = stats(bs);
     const name = k === "all" ? "All sports" : SPORT_LABEL[k];
@@ -642,7 +660,23 @@ function sportBar() {
   $("sportbar").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.sport = b.dataset.v; persist(); render(); }));
   $("f-sportlabel").textContent = S.sport === "all" ? "Showing all sports" : `Showing ${SPORT_LABEL[S.sport]} only`;
 }
-function render() { syncControls(); sportBar(); ({overview, gold, value, history})[S.tab](); }
+function tipBar() {
+  const T = D.tipsters || [];
+  if (!T.length) { $("tipbar").hidden = true; return; }
+  const base = D.bets.filter(b => (S.stream === "all" ? b.stream !== "gold_paper" : b.stream === S.stream) && inPeriod(b.date));
+  const card = (k, name, focus, av, avCls) => {
+    const st = stats(k === "all" ? base : base.filter(b => b.tipster === k));
+    const rec = st.n ? `<b>${st.w}–${st.l}${st.p ? "–" + st.p : ""}</b> · <b class="${cls(st.pnl)}">${amt(st.pnl, true)}</b>` : "No settled bets yet";
+    return `<button class="tip-tab" role="tab" type="button" data-v="${esc(k)}" aria-selected="${S.tipster === k}">
+      <span class="av ${avCls}" aria-hidden="true">${av}</span>
+      <span class="tx"><span class="nm">${esc(name)}</span><span class="fc">${esc(focus)}</span>
+      <span class="rc tnum">${rec}${st.open ? ` · ${st.open} on the card` : ""}</span></span></button>`;
+  };
+  $("tipbar").innerHTML = card("all", "All tipsters", T.map(t => t.name).join(" & "), "✦", "all")
+    + T.map(t => card(t.name, t.name, t.focus, initials(t.name), "")).join("");
+  $("tipbar").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { S.tipster = b.dataset.v; persist(); render(); }));
+}
+function render() { syncControls(); tipBar(); sportBar(); ({overview, gold, value, history})[S.tab](); }
 controls(); render();
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 120); });
 </script>

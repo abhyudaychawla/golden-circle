@@ -1,0 +1,63 @@
+{
+ "generated": "2026-11-27 14:26",
+ "tipsters": [
+  {
+   "name": "Brown Jesus",
+   "focus": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB",
+   "blurb": "Value hunter. Prices every pick against the sharp market and the closing line.",
+   "record": "5-0",
+   "units": 5.36,
+   "roi": 0.831,
+   "streak": 5,
+   "card": [
+    {
+     "id": 5,
+     "date": "2026-11-27",
+     "sport": "football",
+     "league": "Serie A",
+     "event": "Venezia vs Bologna",
+     "market": "TOTAL",
+     "pick": "Under 2.5 goals",
+     "odds": "-115",
+     "units": 1.15,
+     "legs": []
+    },
+    {
+     "id": 6,
+     "date": "2026-11-28",
+     "sport": "football",
+     "league": "Parlay",
+     "event": "Real Madrid vs Alaves / PSG vs Lorient / Leeds vs Coventry",
+     "market": "PARLAY",
+     "pick": "Real Madrid-Alaves O2.5 + PSG-Lorient O2.5 + Leeds ML (-200)",
+     "odds": "+213",
+     "units": 0.5,
+     "legs": [
+      {
+       "event": "Real Madrid vs Alaves",
+       "pick": "Over 2.5 goals"
+      },
+      {
+       "event": "Paris Saint Germain vs Lorient",
+       "pick": "Over 2.5 goals"
+      },
+      {
+       "event": "Leeds United vs Coventry City",
+       "pick": "Leeds United to win"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pope of Gold",
+   "focus": "Basketball",
+   "blurb": "NBA specialist. Sides, totals and player props, blessed before tip-off.",
+   "record": "0-0",
+   "units": 0.0,
+   "roi": null,
+   "streak": 0,
+   "card": []
+  }
+ ]
+}

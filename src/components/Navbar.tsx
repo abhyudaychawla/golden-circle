@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Overview", href: "/#overview" },
   { label: "Modules", href: "/#modules" },
   { label: "Statistics", href: "/#statistics" },
-  { label: "Gambles", href: "/gambles" },
+  { label: "The Chapel", href: "/chapel" },
 ];
 
 export default function Navbar() {
