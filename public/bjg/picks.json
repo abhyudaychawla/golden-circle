@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28 11:13",
+ "generated": "2026-11-28 13:14",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -53,6 +53,35 @@
       {
        "event": "Elche CF vs Atl\u00e9tico Madrid",
        "pick": "Atl\u00e9tico Madrid to win"
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "date": "2026-11-28",
+     "sport": "cfb",
+     "league": "Parlay",
+     "event": "Wake Forest vs Duke / Alabama vs Auburn / Virginia Tech vs Virginia / Miami vs Boston College",
+     "market": "PARLAY",
+     "pick": "Wake -13.5 + Auburn +16.5 + VT ML + Miami 1H -13.5",
+     "odds": "+1302",
+     "units": 0.25,
+     "legs": [
+      {
+       "event": "Wake Forest Demon Deacons vs Duke Blue Devils",
+       "pick": "Wake Forest Demon Deacons -13.5"
+      },
+      {
+       "event": "Alabama Crimson Tide vs Auburn Tigers",
+       "pick": "Auburn Tigers +16.5"
+      },
+      {
+       "event": "Virginia Tech Hokies vs Virginia Cavaliers",
+       "pick": "Virginia Tech Hokies to win"
+      },
+      {
+       "event": "Miami Hurricanes vs Boston College Eagles",
+       "pick": "Miami Hurricanes -13.5 (1st half)"
       }
      ]
     }
