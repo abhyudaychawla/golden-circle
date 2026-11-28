@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28 17:07",
+ "generated": "2026-11-28 18:00",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -36,6 +36,27 @@
       {
        "event": "Miami Hurricanes vs Boston College Eagles",
        "pick": "Miami Hurricanes -13.5 (1st half)"
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "date": "2026-11-28",
+     "sport": "cfb",
+     "league": "Parlay",
+     "event": "Vanderbilt vs Tennessee / Alabama vs Auburn",
+     "market": "PARLAY",
+     "pick": "Tennessee -13.5 + Auburn +14.5",
+     "odds": "+258",
+     "units": 0.25,
+     "legs": [
+      {
+       "event": "Vanderbilt Commodores vs Tennessee Volunteers",
+       "pick": "Tennessee Volunteers -13.5"
+      },
+      {
+       "event": "Alabama Crimson Tide vs Auburn Tigers",
+       "pick": "Auburn Tigers +14.5"
       }
      ]
     }
