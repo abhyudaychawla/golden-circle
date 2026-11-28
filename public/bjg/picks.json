@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28 11:11",
+ "generated": "2026-11-28 11:13",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -62,10 +62,10 @@
    "name": "Pope of Gold",
    "focus": "Basketball",
    "blurb": "NBA specialist. Sides, totals and player props, blessed before tip-off.",
-   "record": "0-0",
-   "units": 0.0,
-   "roi": null,
-   "streak": 0,
+   "record": "2-0",
+   "units": 1.99,
+   "roi": 2.3394,
+   "streak": 2,
    "card": []
   }
  ]
