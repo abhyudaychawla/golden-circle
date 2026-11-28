@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { loadFeed, SPORT, signedUnits as signed, type Pick } from "@/lib/picks";
 
 export const metadata: Metadata = {
   title: "The Parlay Chapel | The Golden Circle",
@@ -11,30 +10,8 @@ export const metadata: Metadata = {
 const sans = "var(--font-inter), sans-serif";
 const serif = "var(--font-cormorant-garamond), serif";
 
-type Leg = { event: string; pick: string };
-type Pick = {
-  id: number; date: string; sport: string; league: string; event: string;
-  market: string; pick: string; odds: string; units: number; legs: Leg[];
-};
-type Tipster = {
-  name: string; focus: string; blurb: string; record: string; units: number;
-  roi: number | null; streak: number; card: Pick[];
-};
-type Feed = { generated: string; tipsters: Tipster[] };
-
-const SPORT: Record<string, string> = { football: "⚽ Football", tennis: "🎾 Tennis", nfl: "🏈 NFL", cfb: "🏟️ CFB", nba: "🏀 NBA" };
-
-function loadFeed(): Feed {
-  try {
-    return JSON.parse(readFileSync(path.join(process.cwd(), "public", "bjg", "picks.json"), "utf-8"));
-  } catch {
-    return { generated: "", tipsters: [] };
-  }
-}
-
 const initials = (n: string) =>
   n.split(/\s+/).filter((w) => !/^(of|the)$/i.test(w)).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-const signed = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) + "u";
 const day = (d: string) =>
   new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 
@@ -163,6 +140,7 @@ export default function ChapelPage() {
         )}
 
         {/* Full record */}
+        <div id="record" className="scroll-mt-28" />
         <Label text="The record" />
         <h2 className="text-white text-3xl font-light mb-6" style={{ fontFamily: serif }}>Every bet, settled</h2>
         <div className="border border-[#C9A96E]/15 rounded-xl overflow-hidden">

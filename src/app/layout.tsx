@@ -4,9 +4,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "TGC El Dorado | Mean Reversion System — The Golden Circle",
+  title: "The Golden Circle | El Dorado Trading System & The Parlay Chapel",
   description:
-    "The complete TCM Mean Reversion trading system. Backed by 9 years of data. 2,185 sessions analysed. 87.6% TP rate when aligned. Get free access.",
+    "Two models, one standard: the El Dorado mean reversion futures system (9 years of data, 87.6% TP rate when aligned) and The Parlay Chapel sports betting record, tracked against the closing line.",
   keywords: [
     "mean reversion trading",
     "NQ futures",
@@ -15,19 +15,22 @@ export const metadata: Metadata = {
     "TCM mean reversion",
     "The Golden Circle",
     "El Dorado",
+    "sports betting picks",
+    "parlays",
+    "The Parlay Chapel",
   ],
   openGraph: {
-    title: "TGC El Dorado | Mean Reversion System",
+    title: "The Golden Circle | El Dorado & The Parlay Chapel",
     description:
-      "The complete TCM Mean Reversion trading system — backed by 9 years of data.",
+      "A futures trading system backed by 9 years of data, and a sports betting record tracked against the closing line.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TGC El Dorado | Mean Reversion System",
+    title: "The Golden Circle | El Dorado & The Parlay Chapel",
     description:
-      "The complete TCM Mean Reversion trading system — backed by 9 years of data.",
+      "A futures trading system backed by 9 years of data, and a sports betting record tracked against the closing line.",
   },
   robots: { index: true, follow: true },
 };

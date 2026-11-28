@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const navLinks = [
-  { label: "Overview", href: "/#overview" },
-  { label: "Modules", href: "/#modules" },
-  { label: "Statistics", href: "/#statistics" },
+  { label: "Home", href: "/" },
+  { label: "El Dorado", href: "/el-dorado" },
+  { label: "Modules", href: "/el-dorado#modules" },
   { label: "The Chapel", href: "/chapel" },
 ];
 
@@ -68,7 +68,7 @@ export default function Navbar() {
               className="text-[#C9A96E] text-[9px] tracking-[0.3em] uppercase mt-0.5 leading-none opacity-70"
               style={{ fontFamily: "var(--font-inter), sans-serif" }}
             >
-              Elite Trading Education
+              Trading · Betting Models
             </span>
           </div>
         </Link>

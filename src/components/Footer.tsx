@@ -40,17 +40,17 @@ export default function Footer() {
                 The Golden Circle
               </p>
               <p className="text-[#C9A96E]/50 text-[9px] tracking-[0.28em] uppercase mt-0.5" style={{ fontFamily: sans }}>
-                Elite Trading Education
+                Trading · Betting Models
               </p>
             </div>
           </div>
 
           {/* Nav links */}
           <nav className="flex flex-wrap gap-8">
-            {["Overview", "Modules", "Statistics"].map((label) => (
+            {[["Home", "/"], ["El Dorado", "/el-dorado"], ["Modules", "/el-dorado#modules"], ["The Chapel", "/chapel"]].map(([label, href]) => (
               <a
                 key={label}
-                href={`#${label.toLowerCase()}`}
+                href={href}
                 className="text-[#555] text-[10px] tracking-[0.24em] uppercase hover:text-[#C9A96E] transition-colors"
                 style={{ fontFamily: sans }}
               >
