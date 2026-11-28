@@ -1,61 +1,15 @@
 {
- "generated": "2026-11-28 13:25",
+ "generated": "2026-11-28 17:07",
  "tipsters": [
   {
    "name": "Brown Jesus",
    "focus": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB",
    "blurb": "Value hunter. Prices every pick against the sharp market and the closing line.",
-   "record": "7-0",
-   "units": 7.33,
-   "roi": 0.9043,
-   "streak": 7,
+   "record": "8-1",
+   "units": 7.83,
+   "roi": 0.8026,
+   "streak": 1,
    "card": [
-    {
-     "id": 6,
-     "date": "2026-11-28",
-     "sport": "football",
-     "league": "Parlay",
-     "event": "Real Madrid vs Alaves / PSG vs Lorient / Leeds vs Coventry",
-     "market": "PARLAY",
-     "pick": "Real Madrid-Alaves O2.5 + PSG-Lorient O2.5 + Leeds ML (-200)",
-     "odds": "+213",
-     "units": 0.5,
-     "legs": [
-      {
-       "event": "Real Madrid vs Alaves",
-       "pick": "Over 2.5 goals"
-      },
-      {
-       "event": "Paris Saint Germain vs Lorient",
-       "pick": "Over 2.5 goals"
-      },
-      {
-       "event": "Leeds United vs Coventry City",
-       "pick": "Leeds United to win"
-      }
-     ]
-    },
-    {
-     "id": 9,
-     "date": "2026-11-28",
-     "sport": "football",
-     "league": "Parlay",
-     "event": "Inter Milan vs Genoa / Elche CF vs Atl\u00e9tico Madrid",
-     "market": "PARLAY",
-     "pick": "Inter ML + Atl\u00e9tico ML",
-     "odds": "-115",
-     "units": 1.15,
-     "legs": [
-      {
-       "event": "Inter Milan vs Genoa",
-       "pick": "Inter Milan to win"
-      },
-      {
-       "event": "Elche CF vs Atl\u00e9tico Madrid",
-       "pick": "Atl\u00e9tico Madrid to win"
-      }
-     ]
-    },
     {
      "id": 12,
      "date": "2026-11-28",
