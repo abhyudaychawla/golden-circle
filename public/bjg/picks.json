@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 13:18",
+ "generated": "2026-11-29 13:24",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -20,7 +20,8 @@
      "pick": "Ja'Marr Chase anytime TD",
      "odds": "-155",
      "units": 3.0,
-     "legs": []
+     "legs": [],
+     "link": null
     },
     {
      "id": 16,
@@ -57,7 +58,8 @@
        "event": "Cleveland Browns vs Las Vegas Raiders",
        "pick": "Cleveland Browns +0.5"
       }
-     ]
+     ],
+     "link": null
     }
    ]
   },
