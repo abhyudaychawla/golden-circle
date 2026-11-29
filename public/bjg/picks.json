@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 11:54",
+ "generated": "2026-11-29 12:19",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -50,6 +50,43 @@
      "odds": "-155",
      "units": 3.0,
      "legs": []
+    },
+    {
+     "id": 16,
+     "date": "2026-11-29",
+     "sport": "nfl",
+     "league": "Teaser (6pt)",
+     "event": "6-team NFL teaser",
+     "market": "PARLAY",
+     "pick": "6pt teaser: Titans +20, Vikings -0.5, Cardinals +12.5, Giants +1, Jets PK, Browns +0.5",
+     "odds": "+600",
+     "units": 0.25,
+     "legs": [
+      {
+       "event": "Jacksonville Jaguars vs Tennessee Titans",
+       "pick": "Tennessee Titans +20"
+      },
+      {
+       "event": "Minnesota Vikings vs Atlanta Falcons",
+       "pick": "Minnesota Vikings -0.5"
+      },
+      {
+       "event": "Arizona Cardinals vs Washington Commanders",
+       "pick": "Arizona Cardinals +12.5"
+      },
+      {
+       "event": "Indianapolis Colts vs New York Giants",
+       "pick": "New York Giants +1"
+      },
+      {
+       "event": "Miami Dolphins vs New York Jets",
+       "pick": "New York Jets +0"
+      },
+      {
+       "event": "Cleveland Browns vs Las Vegas Raiders",
+       "pick": "Cleveland Browns +0.5"
+      }
+     ]
     }
    ]
   },
