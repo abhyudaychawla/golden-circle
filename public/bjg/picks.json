@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 10:57",
+ "generated": "2026-11-29 11:54",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -38,6 +38,18 @@
        "pick": "AS Roma to win"
       }
      ]
+    },
+    {
+     "id": 15,
+     "date": "2026-11-29",
+     "sport": "nfl",
+     "league": "NFL",
+     "event": "Cincinnati Bengals vs New Orleans Saints",
+     "market": "PROP",
+     "pick": "Ja'Marr Chase anytime TD",
+     "odds": "-155",
+     "units": 3.0,
+     "legs": []
     }
    ]
   },
