@@ -1,66 +1,15 @@
 {
- "generated": "2026-11-28 18:00",
+ "generated": "2026-11-29 08:59",
  "tipsters": [
   {
    "name": "Brown Jesus",
    "focus": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB",
    "blurb": "Value hunter. Prices every pick against the sharp market and the closing line.",
-   "record": "8-1",
-   "units": 7.83,
-   "roi": 0.8026,
+   "record": "9-2",
+   "units": 8.22,
+   "roi": 0.802,
    "streak": 1,
-   "card": [
-    {
-     "id": 12,
-     "date": "2026-11-28",
-     "sport": "cfb",
-     "league": "Parlay",
-     "event": "Wake Forest vs Duke / Alabama vs Auburn / Virginia Tech vs Virginia / Miami vs Boston College",
-     "market": "PARLAY",
-     "pick": "Wake -13.5 + Auburn +16.5 + VT ML + Miami 1H -13.5",
-     "odds": "+1302",
-     "units": 0.25,
-     "legs": [
-      {
-       "event": "Wake Forest Demon Deacons vs Duke Blue Devils",
-       "pick": "Wake Forest Demon Deacons -13.5"
-      },
-      {
-       "event": "Alabama Crimson Tide vs Auburn Tigers",
-       "pick": "Auburn Tigers +16.5"
-      },
-      {
-       "event": "Virginia Tech Hokies vs Virginia Cavaliers",
-       "pick": "Virginia Tech Hokies to win"
-      },
-      {
-       "event": "Miami Hurricanes vs Boston College Eagles",
-       "pick": "Miami Hurricanes -13.5 (1st half)"
-      }
-     ]
-    },
-    {
-     "id": 13,
-     "date": "2026-11-28",
-     "sport": "cfb",
-     "league": "Parlay",
-     "event": "Vanderbilt vs Tennessee / Alabama vs Auburn",
-     "market": "PARLAY",
-     "pick": "Tennessee -13.5 + Auburn +14.5",
-     "odds": "+258",
-     "units": 0.25,
-     "legs": [
-      {
-       "event": "Vanderbilt Commodores vs Tennessee Volunteers",
-       "pick": "Tennessee Volunteers -13.5"
-      },
-      {
-       "event": "Alabama Crimson Tide vs Auburn Tigers",
-       "pick": "Auburn Tigers +14.5"
-      }
-     ]
-    }
-   ]
+   "card": []
   },
   {
    "name": "Pope of Gold",
