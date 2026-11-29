@@ -1,28 +1,15 @@
 {
- "generated": "2026-11-29 13:24",
+ "generated": "2026-11-29 17:00",
  "tipsters": [
   {
    "name": "Brown Jesus",
    "focus": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB",
    "blurb": "Value hunter. Prices every pick against the sharp market and the closing line.",
-   "record": "10-2",
-   "units": 9.13,
-   "roi": 0.8298,
-   "streak": 2,
+   "record": "10-3",
+   "units": 7.63,
+   "roi": 0.6102,
+   "streak": 0,
    "card": [
-    {
-     "id": 15,
-     "date": "2026-11-29",
-     "sport": "nfl",
-     "league": "NFL",
-     "event": "Cincinnati Bengals vs New Orleans Saints",
-     "market": "PROP",
-     "pick": "Ja'Marr Chase anytime TD",
-     "odds": "-155",
-     "units": 3.0,
-     "legs": [],
-     "link": null
-    },
     {
      "id": 16,
      "date": "2026-11-29",
