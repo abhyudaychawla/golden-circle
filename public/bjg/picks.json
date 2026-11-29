@@ -1,44 +1,15 @@
 {
- "generated": "2026-11-29 12:19",
+ "generated": "2026-11-29 13:18",
  "tipsters": [
   {
    "name": "Brown Jesus",
    "focus": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB",
    "blurb": "Value hunter. Prices every pick against the sharp market and the closing line.",
-   "record": "9-2",
-   "units": 8.22,
-   "roi": 0.802,
-   "streak": 1,
+   "record": "10-2",
+   "units": 9.13,
+   "roi": 0.8298,
+   "streak": 2,
    "card": [
-    {
-     "id": 14,
-     "date": "2026-11-29",
-     "sport": "football",
-     "league": "Parlay",
-     "event": "Arsenal vs Man City / Deportivo vs Barcelona / Roma vs Monza",
-     "market": "PARLAY",
-     "pick": "Arsenal DC + Barcelona ML + Depor-Barca O2.5 + Roma ML",
-     "odds": "+121",
-     "units": 0.75,
-     "legs": [
-      {
-       "event": "Arsenal vs Manchester City",
-       "pick": "1X"
-      },
-      {
-       "event": "Deportivo La Coru\u00f1a vs Barcelona",
-       "pick": "Barcelona to win"
-      },
-      {
-       "event": "Deportivo La Coru\u00f1a vs Barcelona",
-       "pick": "Over 2.5 goals"
-      },
-      {
-       "event": "AS Roma vs Monza",
-       "pick": "AS Roma to win"
-      }
-     ]
-    },
     {
      "id": 15,
      "date": "2026-11-29",
