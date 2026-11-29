@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 09:05",
+ "generated": "2026-11-29 09:13",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -9,7 +9,37 @@
    "units": 8.22,
    "roi": 0.802,
    "streak": 1,
-   "card": []
+   "card": [
+    {
+     "id": 14,
+     "date": "2026-11-29",
+     "sport": "football",
+     "league": "Parlay",
+     "event": "Arsenal vs Man City / Deportivo vs Barcelona / Roma vs Monza",
+     "market": "PARLAY",
+     "pick": "Arsenal DC + Barcelona ML + Depor-Barca O2.5 + Roma ML",
+     "odds": "+134",
+     "units": 0.75,
+     "legs": [
+      {
+       "event": "Arsenal vs Manchester City",
+       "pick": "1X"
+      },
+      {
+       "event": "Deportivo La Coru\u00f1a vs Barcelona",
+       "pick": "Barcelona to win"
+      },
+      {
+       "event": "Deportivo La Coru\u00f1a vs Barcelona",
+       "pick": "Over 2.5 goals"
+      },
+      {
+       "event": "AS Roma vs Monza",
+       "pick": "AS Roma to win"
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "Pope of Gold",
