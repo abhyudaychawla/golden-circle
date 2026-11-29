@@ -39,6 +39,10 @@ export default function AdminPage() {
         router.push("/admin/login");
         return;
       }
+      if (res.status === 403) {
+        router.push("/admin/plays");
+        return;
+      }
       const data = await res.json();
       setLeads(data.items || []);
     } catch {
@@ -84,6 +88,12 @@ export default function AdminPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <Link
+              href="/admin/plays"
+              className="text-[#0D1521] bg-[#C9A96E] text-sm hover:bg-white transition-colors px-4 py-2 rounded-lg"
+            >
+              Chapel plays
+            </Link>
             <Link
               href="/"
               className="text-[#8A95A5] text-sm hover:text-white transition-colors px-4 py-2 rounded-lg border border-white/10 hover:border-white/20"

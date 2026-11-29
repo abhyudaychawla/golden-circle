@@ -1,11 +1,18 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { isAdminAuthenticated } from "@/lib/adminAuth";
+import { getAdminSession } from "@/lib/adminAuth";
+
+/** Leads are for full admins only, not tipster-bound logins. */
+async function guard() {
+  const s = await getAdminSession();
+  if (!s) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (s.t) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  return null;
+}
 
 export async function GET() {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = await guard();
+  if (denied) return denied;
 
   const items = await prisma.lead.findMany({
     orderBy: { createdAt: "desc" },
@@ -15,9 +22,8 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  if (!(await isAdminAuthenticated())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const denied = await guard();
+  if (denied) return denied;
 
   const { id, status } = await request.json();
 

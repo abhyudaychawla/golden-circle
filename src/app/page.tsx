@@ -1,7 +1,10 @@
 import Link from "next/link";
 import AnimateIn from "@/components/AnimateIn";
 import GuideStrip from "@/components/GuideStrip";
-import { loadFeed, SPORT, signedUnits } from "@/lib/picks";
+import { SPORT, signedUnits } from "@/lib/picks";
+import { loadChapel } from "@/lib/chapel";
+
+export const revalidate = 300;
 
 const serif = "var(--font-cormorant-garamond)";
 const sans = "var(--font-inter)";
@@ -41,8 +44,8 @@ function Stat({ value, label, tone }: { value: string; label: string; tone?: "up
   );
 }
 
-export default function HomePage() {
-  const feed = loadFeed();
+export default async function HomePage() {
+  const feed = await loadChapel();
   const tipsters = feed.tipsters;
   const lead = tipsters.find((t) => t.record !== "0-0") ?? tipsters[0];
   const openPlays = tipsters.flatMap((t) => t.card.map((p) => ({ p, tipster: t.name })))

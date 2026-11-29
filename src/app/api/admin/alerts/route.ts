@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { getAdminSession } from "@/lib/adminAuth";
 import fs from "fs";
 import path from "path";
 
 const dataPath = path.join(process.cwd(), "src/data/alerts.json");
 
+/** Full admins only (tipster-bound logins can't edit site data). */
 async function isAuthorised(): Promise<boolean> {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("admin_session")?.value;
-  return !!session && session === process.env.ADMIN_SESSION_TOKEN;
+  const s = await getAdminSession();
+  return !!s && !s.t;
 }
 
 export async function GET() {

@@ -16,3 +16,25 @@ model Lead {
   updatedAt DateTime @updatedAt
 }
 
+
+/// A tipster's play posted from the admin panel (shown on /chapel).
+model Play {
+  id        String    @id @default(cuid())
+  tipster   String
+  sport     String
+  league    String?
+  event     String
+  pick      String
+  odds      String    // American, e.g. "+150" or "-110"
+  units     Float
+  eventDate DateTime
+  betLink   String?
+  notes     String?
+  result    String    @default("open") // open | W | L | P | V
+  postedBy  String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  settledAt DateTime?
+
+  @@index([tipster, result])
+}

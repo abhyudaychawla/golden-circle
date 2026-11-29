@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { loadFeed, SPORT, signedUnits as signed, type Pick } from "@/lib/picks";
+import { SPORT, signedUnits as signed, type Pick } from "@/lib/picks";
+import { loadChapel } from "@/lib/chapel";
+import { bookName } from "@/lib/plays";
+import CopyLink from "@/components/CopyLink";
+
+// admin posts revalidate this page immediately; this is only a fallback
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "The Parlay Chapel | The Golden Circle",
@@ -51,6 +57,7 @@ function PickCard({ p, tipster }: { p: Pick; tipster: string }) {
           </span>
         </div>
       )}
+      {p.notes && <p className="text-[#A0A0A0] text-xs leading-relaxed" style={{ fontFamily: sans }}>{p.notes}</p>}
       <div className="mt-auto pt-3 border-t border-[#C9A96E]/10 flex items-end justify-between" style={{ fontFamily: sans }}>
         <div>
           <div className="text-[#C9A96E] text-2xl font-medium tabular-nums">{p.odds}</div>
@@ -58,12 +65,28 @@ function PickCard({ p, tipster }: { p: Pick; tipster: string }) {
         </div>
         <span className="text-[10px] tracking-[0.2em] uppercase text-[#0a0a0a] bg-[#C9A96E] px-2.5 py-1 rounded-full">Live</span>
       </div>
+      {p.link && (
+        <div className="flex gap-2" style={{ fontFamily: sans }}>
+          <a
+            href={p.link}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="flex-1 text-center text-[11px] tracking-[0.16em] uppercase text-[#0a0a0a] bg-[#C9A96E] hover:bg-white transition-colors rounded-lg py-2"
+          >
+            Bet on {bookName(p.link)} ↗
+          </a>
+          <CopyLink
+            url={p.link}
+            className="text-[11px] tracking-[0.16em] uppercase text-[#C9A96E] border border-[#C9A96E]/40 hover:border-[#C9A96E] rounded-lg px-3 py-2 transition-colors"
+          />
+        </div>
+      )}
     </article>
   );
 }
 
-export default function ChapelPage() {
-  const feed = loadFeed();
+export default async function ChapelPage() {
+  const feed = await loadChapel();
   const card = feed.tipsters.flatMap((t) => t.card.map((p) => ({ p, tipster: t.name })));
   card.sort((a, b) => (a.p.date < b.p.date ? -1 : 1));
 

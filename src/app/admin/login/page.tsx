@@ -23,7 +23,8 @@ export default function AdminLoginPage() {
     setLoading(false);
 
     if (res.ok) {
-      window.location.href = "/admin";
+      const data = await res.json().catch(() => ({}));
+      window.location.href = data.tipster ? "/admin/plays" : "/admin";
     } else {
       setError("Invalid credentials.");
     }
