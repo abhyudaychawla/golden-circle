@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 20:00",
+ "generated": "2026-11-29 20:01",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -46,7 +46,8 @@
        "pick": "Cleveland Browns +0.5"
       }
      ],
-     "link": null
+     "link": null,
+     "notes": null
     },
     {
      "id": 17,
@@ -72,7 +73,8 @@
        "pick": "Cleveland Browns to win"
       }
      ],
-     "link": null
+     "link": null,
+     "notes": "Posted late: first two legs already won"
     }
    ]
   },
