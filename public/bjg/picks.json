@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 13:45",
+ "generated": "2026-11-30 13:46",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -9,7 +9,30 @@
    "units": 6.38,
    "roi": 0.4638,
    "streak": 0,
-   "card": []
+   "card": [
+    {
+     "id": 18,
+     "date": "2026-11-30",
+     "sport": "football",
+     "league": "Parlay",
+     "event": "Cagliari vs AC Milan / Casa Pia vs Braga",
+     "market": "PARLAY",
+     "pick": "AC Milan ML + Braga ML",
+     "odds": "+145",
+     "units": 0.65,
+     "legs": [
+      {
+       "event": "Cagliari vs AC Milan",
+       "pick": "AC Milan to win"
+      },
+      {
+       "event": "Casa Pia vs Braga",
+       "pick": "Braga to win"
+      }
+     ],
+     "link": null
+    }
+   ]
   },
   {
    "name": "Pope of Gold",
