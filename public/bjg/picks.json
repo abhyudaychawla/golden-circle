@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 18:09",
+ "generated": "2026-11-29 20:00",
  "tipsters": [
   {
    "name": "Brown Jesus",
@@ -44,6 +44,32 @@
       {
        "event": "Cleveland Browns vs Las Vegas Raiders",
        "pick": "Cleveland Browns +0.5"
+      }
+     ],
+     "link": null
+    },
+    {
+     "id": 17,
+     "date": "2026-11-29",
+     "sport": "nfl",
+     "league": "Parlay",
+     "event": "Vikings-Falcons / Como-Juventus / Browns-Raiders",
+     "market": "PARLAY",
+     "pick": "Vikings ML + Como ML + Browns ML (posted late: first two legs already won)",
+     "odds": "+233",
+     "units": 1.0,
+     "legs": [
+      {
+       "event": "Minnesota Vikings vs Atlanta Falcons",
+       "pick": "Minnesota Vikings to win"
+      },
+      {
+       "event": "Como vs Juventus",
+       "pick": "Como to win"
+      },
+      {
+       "event": "Cleveland Browns vs Las Vegas Raiders",
+       "pick": "Cleveland Browns to win"
       }
      ],
      "link": null
