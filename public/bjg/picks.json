@@ -1,38 +1,15 @@
 {
- "generated": "2026-12-01 08:07",
+ "generated": "2026-12-01 10:04",
  "tipsters": [
   {
    "name": "Brown Jesus",
    "focus": "Football \u00b7 Tennis \u00b7 NFL \u00b7 CFB",
    "blurb": "Value hunter. Prices every pick against the sharp market and the closing line.",
-   "record": "10-5",
-   "units": 6.38,
-   "roi": 0.4638,
+   "record": "10-6",
+   "units": 5.73,
+   "roi": 0.3977,
    "streak": 0,
-   "card": [
-    {
-     "id": 18,
-     "date": "2026-11-30",
-     "sport": "football",
-     "league": "Parlay",
-     "event": "Cagliari vs AC Milan / Casa Pia vs Braga",
-     "market": "PARLAY",
-     "pick": "AC Milan ML + Braga ML",
-     "odds": "+128",
-     "units": 0.65,
-     "legs": [
-      {
-       "event": "Cagliari vs AC Milan",
-       "pick": "AC Milan to win"
-      },
-      {
-       "event": "Casa Pia vs Braga",
-       "pick": "Braga to win"
-      }
-     ],
-     "link": null
-    }
-   ]
+   "card": []
   },
   {
    "name": "Pope of Gold",
